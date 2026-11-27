@@ -1,0 +1,192 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #121213;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+  padding: 16px;
+}
+
+.app-header {
+  width: 100%;
+  text-align: center;
+  border-bottom: 1px solid #3a3a3c;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  letter-spacing: 0.15rem;
+  font-size: 1.8rem;
+}
+
+.toast-message {
+  position: fixed;
+  top: 70px;
+  background-color: #ffffff;
+  color: #121213;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  z-index: 50;
+}
+
+/* 6x5 Game Grid */
+.game-board {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 28px;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.tile {
+  width: 58px;
+  height: 58px;
+  border: 2px solid #3a3a3c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  user-select: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.tile-filled {
+  border-color: #818384;
+}
+
+.tile-correct {
+  background-color: #538d4e;
+  border-color: #538d4e;
+}
+
+.tile-present {
+  background-color: #b59f3b;
+  border-color: #b59f3b;
+}
+
+.tile-absent {
+  background-color: #3a3a3c;
+  border-color: #3a3a3c;
+}
+
+/* On-Screen Keyboard */
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.key {
+  height: 54px;
+  min-width: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 4px;
+  background-color: #818384;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.key:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.key:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.key-wide {
+  min-width: 62px;
+  font-size: 0.75rem;
+}
+
+.key-correct {
+  background-color: #538d4e;
+}
+
+.key-present {
+  background-color: #b59f3b;
+}
+
+.key-absent {
+  background-color: #3a3a3c;
+}
+
+/* Game Over Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-content {
+  background-color: #1a1a1b;
+  border: 1px solid #3a3a3c;
+  border-radius: 10px;
+  padding: 28px;
+  text-align: center;
+  max-width: 340px;
+  width: 90%;
+}
+
+.modal-content h2 {
+  margin-bottom: 10px;
+}
+
+.solution-reveal {
+  margin: 16px 0;
+  padding: 10px;
+  background-color: #272729;
+  border-radius: 6px;
+  letter-spacing: 0.1rem;
+}
+
+.reset-btn {
+  background-color: #538d4e;
+  color: #ffffff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+}
